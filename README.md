@@ -10,9 +10,9 @@ Entry for the make.fun bounty **"Undervisited Radar: Rank the Next Roblox Breako
 
 Method:
 
-1. **Platform drift gate** — the median weekly growth of large games (≥25K visits) measures whether the snapshot week is a breakout-capable week at all. If drift is too low, the week is a no-breakout week and the program outputs an empty list.
-2. **Candidate scoring** — otherwise, eligible games are scored by sustained growth (recent 3-day level vs earliest non-zero level, plus whole-window log trend) weighted by retention quality (favourites ratio and average session length).
-3. **List length by week type** — quiet weeks get a shorter list, viral weeks a longer one, matching the DCG-style scoring.
+1. **Platform drift gate** — the median second-half/first-half daily-visits ratio of established games (≥25K visits) measures whether the snapshot week can produce breakouts at all. Below 0.90 the week is a no-breakout week and the program outputs an empty list, the only answer that scores in such a week.
+2. **Candidate scoring** — each eligible game is scored by feasibility (its recent daily level, grown at its damped whole-window log trend over 30 days, divided by the visits it still needs to reach 100,000), weighted by sustained growth (recent level vs earliest non-zero level, so one-day spikes count for little) and by staying power (favorites share and average session length).
+3. **List length by week type** — quiet weeks get 6 picks, normal weeks 8, viral weeks 10, following the drift.
 
 ## License
 
